@@ -52,7 +52,7 @@ export default function App() {
       responseListener.current &&
         responseListener.current.remove();
     };
-  }, []);
+  }, [toast]);
 
   return (
     <SafeAreaView style={styles.container}>

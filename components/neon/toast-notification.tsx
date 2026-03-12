@@ -1,5 +1,5 @@
 import React, { useState, useCallback, forwardRef, useImperativeHandle, useRef } from 'react';
-import { Animated, StyleSheet, Text, View, Dimensions } from 'react-native';
+import { Animated, StyleSheet, Text, Dimensions } from 'react-native';
 import { Colors, Typography, Spacing } from '@/theme';
 
 const { width } = Dimensions.get('window');
@@ -83,6 +83,8 @@ export const ToastNotification = forwardRef<ToastRef>((_, ref) => {
     </Animated.View>
   );
 });
+
+ToastNotification.displayName = 'ToastNotification';
 
 const styles = StyleSheet.create({
   container: {
