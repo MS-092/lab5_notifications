@@ -1,78 +1,57 @@
-# Welcome to your Expo app 👋
+# Cyber Notifications — Neon City Protocol 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Welcome to the **Cyber Notifications** protocol, a visually transformed Expo mobile application. This project has been upgraded from a standard template into a high-fidelity **Neon Cyberpunk** experience, featuring deep navy backgrounds, electric cyan accents, and hot magenta highlights.
 
-> 🔧 **Currently experimenting** with the Expo Notifications API
-> and sending/scheduling push notifications, as well as
-> building the app with [EAS Build](https://docs.expo.dev/build/introduction/).
+## 🌌 Aesthetic: Late-Night Tokyo Backstreets
+- **Primary Dark**: `#1C1B40` (Midnight Navy)
+- **Accent Magenta**: `#B80E65` (Neon Pink)
+- **Accent Cyan**: `#1791B1` (Electric Teal)
 
-## Get started
+## 🛠️ New Cybernetic Features
 
-1. Install dependencies
+### 1. Centralized Theme System
+Located in `/theme`, this provides a single source of truth for:
+- **Colors**: The full neon palette and surface variants.
+- **Typography**: Weighted scales and cyberpunk-ready font tokens.
+- **Gradients**: Tri-stop linear gradients for headers and buttons.
+- **Spacing**: Consistent layout tokens.
 
+### 2. Neon UI Component Library
+Found in `/components/neon`, these custom-built components bring the app to life:
+- **`<HeroBanner />`**: A shimmering, full-width gradient header for screen titles.
+- **`<GlowingButton />`**: Primary and secondary buttons with animated neon glow shadows.
+- **`<NeonAvatar />`**: User profile images wrapped in a glowing gradient ring.
+- **`<FAB />`**: A pulsing Floating Action Button for rapid notification dispatch.
+- **`<ToastNotification />`**: A global, sliding snackbar system for real-time feedback.
+- **`<NeonLoader />`**: A custom ActivityIndicator replacement that pulses between magenta and cyan.
+- **`<GradientDivider />`**: Decorative horizontal rules using the tri-stop palette.
+
+### 3. Global Notification Hook
+Use the `useToast()` hook to trigger notifications from any component:
+```tsx
+const toast = useToast();
+toast.show('Transmission Received!', 'success');
+```
+
+## 📡 Notifications Engine
+The core logic in `app/(tabs)/index.tsx` remains fully functional, allowing you to:
+- Register for Push Tokens.
+- Manage Notification Channels.
+- Schedule Local Notifications via the **Glowing FAB**.
+- Receive and interact with incoming payloads.
+
+## 🚀 Get Started
+
+1. **Install Cyber-Dependencies**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. **Initialize Protocol**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Notifications
-
-The code in `app/(tabs)/index.tsx` demonstrates how to:
-
-- register for push notifications using `expo-notifications`
-- request and handle permissions
-- schedule local notifications
-- receive and respond to incoming notifications on both web and native
-
-Refer to the [Expo Notifications documentation](https://docs.expo.dev/notifications/overview/) for more details.
-
-## EAS Build
-
-To create a production-ready binary or development client with
-custom native code, use [EAS Build](https://docs.expo.dev/build/introduction/).
-
-```bash
-eas build --platform ios
-eas build --platform android
-```
-
-Make sure your `eas.json` and credentials are configured; see the docs for
-project‑specific instructions.
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+*This project is optimized for Expo Go and EAS Build. Zero existing logic was broken during the visual enhancement phase.*

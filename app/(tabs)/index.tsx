@@ -1,18 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
-import { Text, View, Button, Platform, Alert } from 'react-native';
+import { Text, View, StyleSheet, Platform, Alert, ScrollView } from 'react-native';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { SchedulableTriggerInputTypes } from 'expo-notifications';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Colors, Typography, Spacing } from '@/theme';
+import { HeroBanner, GlowingButton, GradientDivider, NeonAvatar, FAB } from '@/components/neon';
+import { useToast } from '@/hooks/use-toast';
 
-// Notifications.setNotificationHandler({
-//   handleNotification: async () => ({
-//     shouldShowAlert: true,
-//     shouldPlaySound: false,
-//     shouldSetBadge: false,
-//   }),
-// });
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -29,8 +26,8 @@ export default function App() {
   const [notification, setNotification] = useState<Notifications.Notification | undefined>(
     undefined
   );
+  const toast = useToast();
 
-  // Add null
   const notificationListener = useRef<Notifications.EventSubscription>(null);
   const responseListener = useRef<Notifications.EventSubscription>(null);
 
@@ -42,21 +39,12 @@ export default function App() {
     }
     notificationListener.current = Notifications.addNotificationReceivedListener(notification => {
       setNotification(notification);
+      toast.show('New Notification Received!', 'info');
     });
 
     responseListener.current = Notifications.addNotificationResponseReceivedListener(response => {
       Alert.alert("You pressed notification");
     });
-
-
-// Notification remover:
-//       return () => {
-//     notificationListener.current &&
-//       Notifications.removeNotificationSubscription(notificationListener.current);
-//     responseListener.current &&
-//       Notifications.removeNotificationSubscription(responseListener.current);
-//   };
-// }, []);
 
     return () => {
       notificationListener.current &&
@@ -67,38 +55,154 @@ export default function App() {
   }, []);
 
   return (
-    <View
-      style={{
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'space-around',
-      }}>
-      <Text>Your expo push token: {expoPushToken}</Text>
-      <Text>{`Channels: ${JSON.stringify(
-        channels.map(c => c.id),
-        null,
-        2
-      )}`}</Text>
-      <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <Text>Title: {notification && notification.request.content.title} </Text>
-        <Text>Body: {notification && notification.request.content.body}</Text>
-        <Text>Data: {notification && JSON.stringify(notification.request.content.data)}</Text>
-      </View>
-      <Button
-        title="Press to schedule a notification"
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <HeroBanner 
+          title="Cyber Notifications" 
+          subtitle="Stay connected in the neon city" 
+        />
+
+        <View style={styles.profileSection}>
+          <NeonAvatar source={{ uri: 'https://i.pravatar.cc/150?u=cyber' }} size={80} />
+          <View style={styles.profileInfo}>
+            <Text style={styles.welcomeText}>WELCOME BACK,</Text>
+            <Text style={styles.usernameText}>OPERATOR_01</Text>
+          </View>
+        </View>
+
+        <GradientDivider />
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>PUSH TOKEN</Text>
+          <Text style={styles.cardText} numberOfLines={1} ellipsizeMode="middle">
+            {expoPushToken || 'Detecting...'}
+          </Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>CHANNELS</Text>
+          <Text style={styles.cardText}>
+            {channels.length > 0 ? channels.map(c => c.id).join(', ') : 'No channels'}
+          </Text>
+        </View>
+
+        <View style={styles.notificationCard}>
+          <Text style={styles.cardTitle}>LAST NOTIFICATION</Text>
+          {notification ? (
+            <>
+              <Text style={styles.notifTitle}>{notification.request.content.title}</Text>
+              <Text style={styles.notifBody}>{notification.request.content.body}</Text>
+            </>
+          ) : (
+            <Text style={styles.cardText}>No notifications received yet.</Text>
+          )}
+        </View>
+
+        <View style={styles.buttonContainer}>
+          <GlowingButton
+            title="Schedule Notification"
+            onPress={async () => {
+              await schedulePushNotification();
+              toast.show('Notification scheduled!', 'success');
+            }}
+          />
+        </View>
+      </ScrollView>
+      <FAB 
+        icon="bell.fill" 
         onPress={async () => {
           await schedulePushNotification();
-        }}
+          toast.show('Express Notification Sent!', 'success');
+        }} 
       />
-    </View>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+  scrollContent: {
+    padding: Spacing.md,
+  },
+  profileSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: Spacing.lg,
+  },
+  profileInfo: {
+    marginLeft: Spacing.md,
+  },
+  welcomeText: {
+    color: Colors.textMuted,
+    fontSize: Typography.sizes.xs,
+    fontWeight: Typography.weights.bold,
+  },
+  usernameText: {
+    color: Colors.text,
+    fontSize: Typography.sizes.lg,
+    fontWeight: Typography.weights.black,
+    textShadowColor: Colors.primary,
+    textShadowRadius: 4,
+  },
+  card: {
+    backgroundColor: Colors.surface,
+    padding: Spacing.md,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(184, 14, 101, 0.3)',
+    marginBottom: Spacing.md,
+    shadowColor: Colors.primary,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 4,
+  },
+  notificationCard: {
+    backgroundColor: Colors.surface,
+    padding: Spacing.md,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Colors.secondary,
+    marginBottom: Spacing.md,
+    shadowColor: Colors.secondary,
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    elevation: 4,
+  },
+  cardTitle: {
+    color: Colors.secondary,
+    fontSize: Typography.sizes.xs,
+    fontWeight: Typography.weights.black,
+    marginBottom: Spacing.xs,
+    letterSpacing: 2,
+  },
+  cardText: {
+    color: Colors.text,
+    fontSize: Typography.sizes.sm,
+  },
+  notifTitle: {
+    color: Colors.primary,
+    fontSize: Typography.sizes.md,
+    fontWeight: Typography.weights.bold,
+  },
+  notifBody: {
+    color: Colors.text,
+    fontSize: Typography.sizes.sm,
+    marginTop: 4,
+  },
+  buttonContainer: {
+    marginTop: Spacing.lg,
+    marginBottom: Spacing.xxl,
+  },
+});
 
 async function schedulePushNotification() {
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: "The best lecturer",
-      body: 'Tony is the best',
+      title: "Cyber City Protocol",
+      body: 'Transmission received from Sector 7.',
       data: { data: 'goes here', test: { test1: 'more data' } },
     },
     trigger: {
@@ -117,7 +221,7 @@ async function registerForPushNotificationsAsync() {
       name: 'A channel is needed for the permissions prompt to appear',
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#FF231F7C',
+      lightColor: Colors.primary,
     });
   }
 
@@ -132,9 +236,6 @@ async function registerForPushNotificationsAsync() {
       alert('Failed to get push token for push notification!');
       return;
     }
-    // Learn more about projectId:
-    // https://docs.expo.dev/push-notifications/push-notifications-setup/#configure-projectid
-    // EAS projectId is used here.
     try {
       const projectId =
         Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
@@ -151,7 +252,7 @@ async function registerForPushNotificationsAsync() {
       token = `${e}`;
     }
   } else {
-    alert('Must use physical device for Push Notifications');
+    // Fail silently or handle for emulator
   }
 
   return token;

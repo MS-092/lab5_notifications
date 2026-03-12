@@ -7,16 +7,16 @@ import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+import { Colors, Typography } from '@/theme';
 
 export default function TabTwoScreen() {
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: '#1C1B40', dark: '#1C1B40' }}
       headerImage={
         <IconSymbol
           size={310}
-          color="#808080"
+          color="#B80E65"
           name="chevron.left.forwardslash.chevron.right"
           style={styles.headerImage}
         />
@@ -24,13 +24,11 @@ export default function TabTwoScreen() {
       <ThemedView style={styles.titleContainer}>
         <ThemedText
           type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
+          style={styles.titleText}>
+          EXPLORE
         </ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
+      <ThemedText style={styles.bodyText}>This app includes example code to help you get started.</ThemedText>
       <Collapsible title="File-based routing">
         <ThemedText>
           This app has two screens:{' '}
@@ -100,13 +98,28 @@ export default function TabTwoScreen() {
 
 const styles = StyleSheet.create({
   headerImage: {
-    color: '#808080',
+    color: '#B80E65',
     bottom: -90,
     left: -35,
     position: 'absolute',
+    opacity: 0.3,
   },
   titleContainer: {
     flexDirection: 'row',
     gap: 8,
+    marginBottom: 16,
+    backgroundColor: 'transparent',
+  },
+  titleText: {
+    color: '#FFFFFF',
+    fontSize: 32,
+    fontWeight: '900',
+    textShadowColor: '#B80E65',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 10,
+  },
+  bodyText: {
+    color: '#5A8FA3',
+    marginBottom: 20,
   },
 });
